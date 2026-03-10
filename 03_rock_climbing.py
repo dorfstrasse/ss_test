@@ -41,7 +41,7 @@
 
 #================================================================================================================================================
 
-T = int("""
+data = """
 5
 5 8
 1 1 1 1 0 0 0 0
@@ -79,7 +79,12 @@ T = int("""
 3 4
 0 0 0 3
 0 0 0 0
-2 1 1 1""")
+2 1 1 1"""
+
+lines = iter(data.strip().splitlines()) # if use data
+input = lambda: next(lines)             # if use data
+
+T = int(input())
 
 for test_case in range(1, T+1):
     # --- Start of Algorithm ---
@@ -143,9 +148,9 @@ for test_case in range(1, T+1):
         else:
             left = mid + 1
 
-    print(answer)
+    # print(answer)
             
     # --- End of Algorithm ---
 
-    # print("#%d" % test_case)
+    # print("#%d" % test_case)          # if use data
     print("#%d %d" % (test_case, answer))
